@@ -100,7 +100,7 @@ const skills = [
 
 const skillsList = document.getElementById("skills");
 
-for (const skill of skills) {
+for (const skill of skillsList ? skills : []) {
     const listItem = document.createElement("li");
     listItem.textContent = skill;
     skillsList.appendChild(listItem);
@@ -113,26 +113,28 @@ const themeButton = document.getElementById("theme-toggle");
 function applyTheme(isDark) {
     document.body.classList.toggle("dark-mode", isDark);
 
-    themeButton.textContent = isDark
-        ? "Light Mode"
-        : "Dark Mode";
+    if (themeButton) {
+        themeButton.textContent = isDark
+            ? "Light Mode"
+            : "Dark Mode";
+    }
 }
 
-// Restore the saved theme
-
+// Remember the user's choice
 const savedTheme = localStorage.getItem("theme");
 
 applyTheme(savedTheme === "dark");
 
-// Change the theme when clicked
+// Switch between light and dark mode
+if (themeButton) {
+    themeButton.addEventListener("click", function () {
+        const isDark = document.body.classList.contains("dark-mode");
 
-themeButton.addEventListener("click", function () {
-    const isDark = document.body.classList.contains("dark-mode");
+        applyTheme(!isDark);
 
-    applyTheme(!isDark);
-
-    localStorage.setItem("theme", !isDark ? "dark" : "light");
-});
+        localStorage.setItem("theme", !isDark ? "dark" : "light");
+    });
+}
 
 // Project likes
 
@@ -153,7 +155,7 @@ if (likeButton && likeCount) {
 const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 
-contactForm.addEventListener("submit", function (event) {
+if (contactForm && formStatus) contactForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
     const personName = document.getElementById("Name").value.trim();
@@ -220,4 +222,4 @@ async function loadPosts() {
     }
 }
 
-loadPosts();
+if (postsList) loadPosts();
