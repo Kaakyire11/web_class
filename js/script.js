@@ -133,3 +133,15 @@ themeButton.addEventListener("click", function () {
 
     localStorage.setItem("theme", !isDark ? "dark" : "light");
 });
+
+// Project likes
+
+const likeButton = document.getElementById("like-button");
+const likeCount = document.getElementById("like-count");
+
+let likes = 0;
+
+likeButton.addEventListener("click", function () {
+    likes++;
+    likeCount.textContent = likes;
+});
