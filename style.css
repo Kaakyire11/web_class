@@ -19,11 +19,12 @@ body {
     line-height: 1.6;
 }
 
-/* Center the page and keep it from getting too wide */
+/* Use the available page width on both pages */
 .container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 16px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
 }
 
 h1,
