@@ -1,0 +1,147 @@
+/* Apply consistent sizing to every element */
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --text-color: #263238;
+    --accent-color: #087e8b;
+    --card-background: #ffffff;
+    --page-background: #f1f6f7;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    background: var(--page-background);
+    color: var(--text-color);
+    font-family: "Poppins", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Center the page and keep it from getting too wide */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1,
+h2 {
+    color: var(--accent-color);
+}
+
+h1 {
+    margin-bottom: 8px;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+a:hover {
+    color: #054f57;
+    text-decoration: underline;
+}
+
+/* Arrange the navigation links in a flexible row */
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 20px;
+    padding: 0;
+    list-style: none;
+}
+
+/* Display the page sections as cards */
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+section,
+footer {
+    padding: 22px;
+    background: var(--card-background);
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(38, 50, 56, 0.08);
+}
+
+section h2,
+footer h2 {
+    margin-top: 0;
+}
+
+.highlight {
+    padding: 2px 6px;
+    background: #fff1bd;
+    border-radius: 4px;
+}
+
+img {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    margin: 16px 0;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px;
+    border: 1px solid #cbd5d8;
+    text-align: left;
+}
+
+input,
+textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px;
+    border: 1px solid #aab8bc;
+    border-radius: 6px;
+    font: inherit;
+}
+
+button {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--accent-color);
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #054f57;
+}
+
+/* Keep the layout comfortable on small screens */
+@media (max-width: 500px) {
+    body {
+        padding: 14px;
+    }
+
+    section,
+    footer {
+        padding: 16px;
+    }
+
+    table {
+        font-size: 0.8rem;
+    }
+
+    th,
+    td {
+        padding: 6px;
+    }
+}
