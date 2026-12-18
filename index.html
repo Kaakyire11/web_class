@@ -11,11 +11,17 @@
     <script src="js/script.js" defer></script>
 </head>
 <body>
-    <div class="container"></div>    
+    <div class="container">    
         <header>
         <h1>Baah Kaakyire Katakyie</h1>
         <hr>
-            <h2>Table of Contents</h2>
+            <nav aria-label="Pages">
+            <ul>
+                <li><a href="index.html" aria-current="page">About Me</a></li>
+                <li><a href="projects.html">My Projects</a></li>
+            </ul>
+        </nav>
+        <h2>About Me Sections</h2>
             <nav>
                 <ul>
                     <li><a href="#Introduction">Introduction</a></li>
@@ -25,9 +31,7 @@
                     <li><a href="#Timetable">Timetable</a></li>
                     <li><a href="#Contact">Let's get in touch</a></li>
                     <li><a href="#Skills">Skills</a></li>
-                    <li><a href="index.html">About Me</a></li>
-                    <li><a href="projects.html">My Projects</a></li>
-                    <li><a href="index.html#Updates">My Updates</a></li>
+                    <li><a href="#Updates">My Updates</a></li>
                 </ul>
             </nav>
             <button type="button" id="theme-toggle">
@@ -71,13 +75,6 @@
                     I have began a gaming project from which I plan to develop a action simulation game where players who battle out until one of the two is defeated. 
                     I named the game, <b>FIGHTER - Game Life Simulator</b>
                 </p>
-                <div class="project">
-                    <h3>FIGHTER - Game Life Simulator</h3>
-                    <button type="button" id="like-button">
-                        Like
-                    </button>
-                    <span id="like-count">0</span> likes
-                </div>
             </section>
         <hr>
             <section id="Me">
