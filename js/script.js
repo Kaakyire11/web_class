@@ -87,3 +87,21 @@ const uppercaseTitles = projects.map(
 );
 
 console.log("Uppercase titles:", uppercaseTitles);
+
+// My Skills
+
+const skills = [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Git",
+    "Game Development"
+];
+
+const skillsList = document.getElementById("skills");
+
+for (const skill of skills) {
+    const listItem = document.createElement("li");
+    listItem.textContent = skill;
+    skillsList.appendChild(listItem);
+}
