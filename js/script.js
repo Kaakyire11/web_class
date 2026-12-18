@@ -181,3 +181,41 @@ contactForm.addEventListener("submit", function (event) {
 
     contactForm.reset();
 });
+
+// Fetch posts
+
+const postsList = document.getElementById("posts-list");
+
+async function loadPosts() {
+    postsList.textContent = "Loading posts...";
+
+    try {
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/posts?_limit=5"
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not load posts.");
+        }
+
+        const posts = await response.json();
+
+        postsList.textContent = "";
+
+        for (const post of posts) {
+            const card = document.createElement("div");
+            const title = document.createElement("h3");
+
+            card.classList.add("post-card");
+            title.textContent = post.title;
+
+            card.appendChild(title);
+            postsList.appendChild(card);
+        }
+    } catch (error) {
+        postsList.textContent = "Unable to load posts. Please try again.";
+        console.error(error);
+    }
+}
+
+loadPosts();
