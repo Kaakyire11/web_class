@@ -23,6 +23,7 @@ body {
 .container {
     max-width: 800px;
     margin: 0 auto;
+    padding: 16px;
 }
 
 h1,
@@ -56,8 +57,8 @@ nav ul {
 
 /* Display the page sections as cards */
 main {
-    display: grid;
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     gap: 20px;
 }
 
@@ -144,6 +145,14 @@ button:hover {
     td {
         padding: 6px;
     }
+
+    nav ul {
+        flex-direction: column;
+    }
+
+    section {
+        padding: 16px;
+    }
 }
 
 #Timetable {
@@ -205,16 +214,4 @@ body.dark-mode textarea {
 
 #theme-toggle {
     cursor: pointer;
-}
-
-.post-card {
-    background-color: var(--card-background, white);
-    padding: 16px;
-    margin: 12px 0;
-    border: 1px solid #94a3b8;
-    border-radius: 10px;
-}
-
-.post-card h3 {
-    margin: 0;
 }
