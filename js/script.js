@@ -141,10 +141,12 @@ const likeCount = document.getElementById("like-count");
 
 let likes = 0;
 
-likeButton.addEventListener("click", function () {
-    likes++;
-    likeCount.textContent = likes;
-});
+if (likeButton && likeCount) {
+    likeButton.addEventListener("click", function () {
+        likes++;
+        likeCount.textContent = likes;
+    });
+}
 
 // Contact form validation
 
