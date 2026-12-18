@@ -43,3 +43,47 @@ function getAverage(scoreList) {
 }
 
 console.log(`Average score: ${getAverage(scores)}`);
+
+// My Projects
+
+const currentYear = new Date().getFullYear();
+
+const projects = [
+    {
+        title: "FIGHTER - Game Life Simulator",
+        description: "An action simulation game where two players battle until one is defeated.",
+        year: 2026
+    },
+    {
+        title: "About Me Website",
+        description: "A personal website showcasing my hobbies, goals and skills.",
+        year: 2026
+    },
+    {
+        title: "Money Management App",
+        description: "A planned application to help users track their income and expenses.",
+        year: 2026
+    }
+];
+
+// Display each project title using for...of
+
+for (const project of projects) {
+    console.log(project.title);
+}
+
+// Find projects from the current year
+
+const projectsThisYear = projects.filter(
+    project => project.year === currentYear
+);
+
+console.log("Projects from this year:", projectsThisYear);
+
+// Convert project titles to uppercase
+
+const uppercaseTitles = projects.map(
+    project => project.title.toUpperCase()
+);
+
+console.log("Uppercase titles:", uppercaseTitles);

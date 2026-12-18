@@ -145,3 +145,29 @@ button:hover {
         padding: 6px;
     }
 }
+
+#Timetable {
+    overflow-x: auto;
+}
+
+#Timetable table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#Timetable th,
+#Timetable td {
+    padding: 10px;
+    border: 1px solid #cccccc;
+    text-align: left;
+}
+
+#Timetable th {
+    background-color: #087e8b;
+    color: white;
+}
+
+#Timetable caption {
+    font-weight: bold;
+    margin-bottom: 12px;
+}
