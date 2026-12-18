@@ -186,3 +186,23 @@ button:hover {
     padding: 8px 16px;
     border-radius: 20px;
 }
+
+body.dark-mode {
+    background-color: #17212b;
+    color: #e5e7eb;
+
+    --text-color: #e5e7eb;
+    --accent-color: #5dd5df;
+    --card-background: #263442;
+    --page-background: #17212b;
+}
+
+body.dark-mode input,
+body.dark-mode textarea {
+    background-color: #334155;
+    color: white;
+}
+
+#theme-toggle {
+    cursor: pointer;
+}

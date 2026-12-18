@@ -105,3 +105,31 @@ for (const skill of skills) {
     listItem.textContent = skill;
     skillsList.appendChild(listItem);
 }
+
+// Dark mode
+
+const themeButton = document.getElementById("theme-toggle");
+
+function applyTheme(isDark) {
+    document.body.classList.toggle("dark-mode", isDark);
+
+    themeButton.textContent = isDark
+        ? "Light Mode"
+        : "Dark Mode";
+}
+
+// Restore the saved theme
+
+const savedTheme = localStorage.getItem("theme");
+
+applyTheme(savedTheme === "dark");
+
+// Change the theme when clicked
+
+themeButton.addEventListener("click", function () {
+    const isDark = document.body.classList.contains("dark-mode");
+
+    applyTheme(!isDark);
+
+    localStorage.setItem("theme", !isDark ? "dark" : "light");
+});
