@@ -145,3 +145,39 @@ likeButton.addEventListener("click", function () {
     likes++;
     likeCount.textContent = likes;
 });
+
+// Contact form validation
+
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+
+contactForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const personName = document.getElementById("Name").value.trim();
+    const email = document.getElementById("Email").value.trim();
+    const message = document.getElementById("Message").value.trim();
+
+    formStatus.style.color = "red";
+
+    if (personName === "") {
+        formStatus.textContent = "Please enter your name.";
+        return;
+    }
+
+    if (!email.includes("@")) {
+        formStatus.textContent = "Please enter an email containing @.";
+        return;
+    }
+
+    if (message.length < 10) {
+        formStatus.textContent =
+            "Your message must contain at least 10 characters.";
+        return;
+    }
+
+    formStatus.style.color = "green";
+    formStatus.textContent = "Your form was validated successfully!";
+
+    contactForm.reset();
+});
