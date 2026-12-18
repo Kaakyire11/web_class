@@ -223,3 +223,53 @@ async function loadPosts() {
 }
 
 if (postsList) loadPosts();
+
+// Personal journal and project updates
+
+const personalUpdates = [
+    {
+        title: "Starting FIGHTER",
+        type: "Project Update",
+        description: "I started developing FIGHTER, an action simulation game where two players battle until one is defeated."
+    },
+    {
+        title: "Building My Portfolio",
+        type: "Project Update",
+        description: "I am learning HTML, CSS and JavaScript by building my own About Me website."
+    },
+    {
+        title: "My Engineering Journey",
+        type: "Personal Blog",
+        description: "As a Computer Engineering student, I am exploring how programming can help me turn my ideas into useful applications."
+    },
+    {
+        title: "Discovering Psychology",
+        type: "Personal Blog",
+        description: "Watching The Mentalist has encouraged me to learn more about human behaviour and psychology."
+    },
+    {
+        title: "Ideas for Future Projects",
+        type: "Project Update",
+        description: "One of my future goals is to build money management software that helps people track their spending."
+    }
+];
+
+const updatesList = document.getElementById("updates-list");
+
+if (updatesList) {
+    for (const update of personalUpdates) {
+        const card = document.createElement("article");
+        const title = document.createElement("h3");
+        const category = document.createElement("p");
+        const description = document.createElement("p");
+
+        card.classList.add("update-card");
+
+        title.textContent = update.title;
+        category.textContent = update.type;
+        description.textContent = update.description;
+
+        card.append(title, category, description);
+        updatesList.appendChild(card);
+    }
+}

@@ -235,3 +235,20 @@ body.dark-mode textarea {
 #theme-toggle:hover {
     background-color: #054f57;
 }
+
+.update-card {
+    padding: 18px;
+    margin: 15px 0;
+    border: 1px solid #94a3b8;
+    border-radius: 10px;
+    background-color: var(--card-background, white);
+}
+
+.update-card h3 {
+    margin-top: 0;
+    color: var(--accent-color, #087e8b);
+}
+
+.update-card p {
+    line-height: 1.6;
+}
